@@ -13,6 +13,8 @@ int main() {
     clever_boulder::count_maze_wall_cells();
     clever_boulder::check_divisibility_rule_eleven();
     clever_boulder::detect_duck_number();
+    clever_boulder::detect_pattern_repeated_words();
+    clever_boulder::compute_round_robin_waiting();
     frost_cove();
     lucid_ripple();
     return sable_summit();

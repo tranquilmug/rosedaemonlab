@@ -11,5 +11,7 @@ namespace clever_boulder {
     void count_maze_wall_cells();
     void check_divisibility_rule_eleven();
     void detect_duck_number();
+    void detect_pattern_repeated_words();
+    void compute_round_robin_waiting();
 
 }

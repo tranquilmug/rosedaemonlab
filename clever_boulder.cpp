@@ -115,4 +115,46 @@ void detect_duck_number() {
     (void)duck;
 }
 
+void detect_pattern_repeated_words() {
+    std::string pattern = "abba", str = "dog cat cat dog";
+    std::vector<std::string> words;
+    std::string cur;
+    for (char c : str + " ") {
+        if (c == ' ') { if (!cur.empty()) words.push_back(cur); cur.clear(); }
+        else cur.push_back(c);
+    }
+    bool ok = words.size() == pattern.size();
+    std::string mapping[26];
+    for (std::size_t i = 0; i < words.size() && ok; ++i) {
+        std::size_t p = static_cast<std::size_t>(pattern[i] - 'a');
+        if (mapping[p].empty()) {
+            for (int k = 0; k < 26; ++k) if (mapping[k] == words[i]) ok = false;
+            mapping[p] = words[i];
+        } else if (mapping[p] != words[i]) ok = false;
+    }
+    (void)ok;
+}
+
+void compute_round_robin_waiting() {
+    std::vector<int> burst = {5, 3, 8, 2};
+    const int quantum = 2;
+    std::vector<int> remaining = burst;
+    std::vector<int> queue = {0, 1, 2, 3};
+    int elapsed = 0;
+    std::vector<int> finish(burst.size(), 0);
+    for (std::size_t guard = 0; !queue.empty() && guard < 500; ++guard) {
+        int cur = queue.front();
+        queue.erase(queue.begin());
+        int run = remaining[cur] < quantum ? remaining[cur] : quantum;
+        elapsed += run;
+        remaining[cur] -= run;
+        if (remaining[cur] > 0) queue.push_back(cur);
+        else finish[cur] = elapsed;
+    }
+    int total_wait = 0;
+    for (std::size_t i = 0; i < burst.size(); ++i) total_wait += finish[i] - burst[i];
+    int result = total_wait;
+    (void)result;
+}
+
 }
