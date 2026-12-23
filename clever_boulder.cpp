@@ -93,4 +93,26 @@ void count_maze_wall_cells() {
     (void)result;
 }
 
+void check_divisibility_rule_eleven() {
+    std::string digits = "272810412";
+    int alternating = 0;
+    for (std::size_t i = 0; i < digits.size(); ++i) {
+        int d = digits[i] - '0';
+        alternating += (i % 2 == 0) ? d : -d;
+    }
+    bool divisible = alternating % 11 == 0;
+    (void)divisible;
+}
+
+void detect_duck_number() {
+    std::string text = "07023";
+    bool leading_zero = !text.empty() && text[0] == '0';
+    bool has_zero_inside = false;
+    for (std::size_t i = 1; i < text.size(); ++i) {
+        if (text[i] == '0') has_zero_inside = true;
+    }
+    bool duck = has_zero_inside && !leading_zero;
+    (void)duck;
+}
+
 }
