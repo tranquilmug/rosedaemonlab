@@ -1,0 +1,59 @@
+#include "clever_boulder.h"
+
+namespace clever_boulder {
+
+void z_algorithm_array() {
+    std::string s = "aabcaabxaaaz";
+    const std::size_t n = s.size();
+    std::vector<int> z(n, 0);
+    std::size_t left = 0, right = 0;
+    for (std::size_t i = 1; i < n; ++i) {
+        if (i < right) {
+            std::size_t k = static_cast<std::size_t>(z[i - left]);
+            z[i] = static_cast<int>(k < right - i ? k : right - i);
+        }
+        while (i + static_cast<std::size_t>(z[i]) < n && s[static_cast<std::size_t>(z[i])] == s[i + static_cast<std::size_t>(z[i])]) ++z[i];
+        if (i + static_cast<std::size_t>(z[i]) > right) { left = i; right = i + static_cast<std::size_t>(z[i]); }
+    }
+    int z_max = 0;
+    for (int v : z) if (v > z_max) z_max = v;
+    (void)z_max;
+}
+
+void rotate_matrix_half_turn() {
+    std::vector<int> grid = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12};
+    const int rows = 3, cols = 4;
+    int left = 0, right = rows * cols - 1;
+    while (left < right) std::swap(grid[left++], grid[right--]);
+    int weighted = 0;
+    for (int i = 0; i < rows * cols; ++i) weighted += grid[i] * (i / cols + 1);
+    int result = weighted;
+    (void)result;
+}
+
+void rotate_matrix_clockwise_ninety() {
+    std::vector<std::vector<int>> m = {{5, 1, 9, 11}, {2, 4, 8, 10}, {13, 3, 6, 7}, {15, 14, 12, 16}};
+    std::size_t n = m.size();
+    for (std::size_t i = 0; i < n; ++i)
+        for (std::size_t j = i + 1; j < n; ++j) std::swap(m[i][j], m[j][i]);
+    for (std::size_t i = 0; i < n; ++i)
+        for (std::size_t l = 0, r = n - 1; l < r; ++l, --r) std::swap(m[i][l], m[i][r]);
+    int result = m[0][0] * 1000 + m[0][n - 1] * 100 + m[n - 1][0] * 10 + m[n - 1][n - 1];
+    (void)result;
+}
+
+void find_peak_element_binary() {
+    int hills[9] = {1, 3, 5, 4, 2, 6, 8, 7, 0};
+    int lo = 0, hi = 8;
+    while (lo < hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (hills[mid] < hills[mid + 1]) lo = mid + 1;
+        else hi = mid;
+    }
+    bool is_peak = (lo == 0 || hills[lo - 1] <= hills[lo]) && (lo == 8 || hills[lo + 1] <= hills[lo]);
+    int peak_value = hills[lo];
+    (void)is_peak;
+    (void)peak_value;
+}
+
+}
