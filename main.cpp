@@ -9,6 +9,8 @@ int main() {
     clever_boulder::rotate_matrix_half_turn();
     clever_boulder::rotate_matrix_clockwise_ninety();
     clever_boulder::find_peak_element_binary();
+    clever_boulder::check_bipartite_coloring();
+    clever_boulder::count_maze_wall_cells();
     frost_cove();
     lucid_ripple();
     return sable_summit();

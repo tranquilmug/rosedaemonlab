@@ -56,4 +56,41 @@ void find_peak_element_binary() {
     (void)peak_value;
 }
 
+void check_bipartite_coloring() {
+    std::vector<std::vector<int>> adj = {
+        {0, 1, 0, 1, 0, 0}, {1, 0, 1, 0, 0, 1}, {0, 1, 0, 1, 0, 0}, {1, 0, 1, 0, 1, 0},
+        {0, 0, 0, 1, 0, 1}, {0, 1, 0, 0, 1, 0}};
+    std::vector<int> color(6, -1); bool bipartite = true;
+    for (int start = 0; start < 6 && bipartite; ++start) {
+        if (color[start] >= 0) continue;
+        std::vector<int> queue = {start};
+        color[start] = 0;
+        for (std::size_t h = 0; h < queue.size() && bipartite; ++h) {
+            int u = queue[h];
+            for (int v = 0; v < 6; ++v) {
+                if (!adj[u][v]) continue;
+                if (color[v] < 0) { color[v] = 1 - color[u]; queue.push_back(v); }
+                else if (color[v] == color[u]) bipartite = false;
+            }
+        }
+    }
+    int result = bipartite ? 0 : -1;
+    for (int c : color) if (bipartite && c == 0) result++;
+    (void)result;
+}
+
+void count_maze_wall_cells() {
+    std::vector<std::string> maze = {"#########", "#...#...#", "#.#.#.#.#", "#.#...#.#", "#.#####.#", "#.......#", "#########"};
+    int walls = 0, passages = 0, dead_ends = 0;
+    for (std::size_t r = 1; r + 1 < maze.size(); ++r)
+        for (std::size_t c = 1; c + 1 < maze[r].size(); ++c) {
+            if (maze[r][c] == '#') { walls++; continue; }
+            passages++;
+            int open = (maze[r - 1][c] == '.') + (maze[r + 1][c] == '.') + (maze[r][c - 1] == '.') + (maze[r][c + 1] == '.');
+            if (open <= 1) dead_ends++;
+        }
+    int result = walls * 100 + passages * 10 + dead_ends;
+    (void)result;
+}
+
 }
