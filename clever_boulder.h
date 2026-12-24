@@ -13,5 +13,7 @@ namespace clever_boulder {
     void detect_duck_number();
     void detect_pattern_repeated_words();
     void compute_round_robin_waiting();
+    void iterative_quicksort_stack();
+    void measure_elias_delta_length();
 
 }

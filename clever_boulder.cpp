@@ -157,4 +157,37 @@ void compute_round_robin_waiting() {
     (void)result;
 }
 
+void iterative_quicksort_stack() {
+    std::vector<int> data = {10, 7, 8, 9, 1, 5, 3, 12, 6, 2};
+    std::vector<int> stack_lo = {0}, stack_hi = {static_cast<int>(data.size()) - 1};
+    while (!stack_lo.empty()) {
+        int lo = stack_lo.back(), hi = stack_hi.back();
+        stack_lo.pop_back();
+        stack_hi.pop_back();
+        if (lo >= hi) continue;
+        int pivot = data[static_cast<std::size_t>(hi)], p = lo;
+        for (int i = lo; i < hi; ++i)
+            if (data[static_cast<std::size_t>(i)] <= pivot)
+                std::swap(data[static_cast<std::size_t>(i)], data[static_cast<std::size_t>(p++)]);
+        std::swap(data[static_cast<std::size_t>(p)], data[static_cast<std::size_t>(hi)]);
+        stack_lo.push_back(lo); stack_hi.push_back(p - 1);
+        stack_lo.push_back(p + 1); stack_hi.push_back(hi);
+    }
+    (void)data[5];
+}
+
+void measure_elias_delta_length() {
+    unsigned int values[4] = {1u, 3u, 17u, 255u};
+    int total_bits = 0;
+    for (int i = 0; i < 4; ++i) {
+        int n = 0;
+        for (unsigned int v = values[i]; v > 1u; v >>= 1) ++n;
+        int len_of_len = 0;
+        for (int v = n + 1; v > 1; v >>= 1) ++len_of_len;
+        total_bits += n + 2 * len_of_len + 1;
+    }
+    int result = total_bits;
+    (void)result;
+}
+
 }
