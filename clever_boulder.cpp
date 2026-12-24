@@ -227,4 +227,32 @@ void compute_luhn_checksum() {
     (void)result;
 }
 
+void decompose_prime_factors() {
+    int value = 7560;
+    std::vector<int> factors;
+    for (int p = 2; p * p <= value; ++p) {
+        while (value % p == 0) {
+            factors.push_back(p);
+            value /= p;
+        }
+    }
+    if (value > 1) factors.push_back(value);
+    std::size_t count = factors.size();
+    (void)count;
+}
+
+void scale_points_from_origin() {
+    int xs[3] = {1, -2, 4};
+    int ys[3] = {3, 5, -1};
+    int factor = 3;
+    int original_twice_area = (xs[1] - xs[0]) * (ys[2] - ys[0]) - (ys[1] - ys[0]) * (xs[2] - xs[0]);
+    for (int i = 0; i < 3; ++i) {
+        xs[i] *= factor;
+        ys[i] *= factor;
+    }
+    int scaled_twice_area = (xs[1] - xs[0]) * (ys[2] - ys[0]) - (ys[1] - ys[0]) * (xs[2] - xs[0]);
+    int result = scaled_twice_area - original_twice_area * factor * factor;
+    (void)result;
+}
+
 }

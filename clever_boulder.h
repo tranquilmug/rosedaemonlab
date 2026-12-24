@@ -17,5 +17,7 @@ namespace clever_boulder {
     void measure_elias_delta_length();
     void evaluate_reverse_polish();
     void compute_luhn_checksum();
+    void decompose_prime_factors();
+    void scale_points_from_origin();
 
 }
