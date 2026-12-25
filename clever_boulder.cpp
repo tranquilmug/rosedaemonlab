@@ -190,25 +190,6 @@ void measure_elias_delta_length() {
     (void)result;
 }
 
-void evaluate_reverse_polish() {
-    std::vector<std::string> tokens = {"3", "4", "+", "2", "*", "7", "/", "5", "-"};
-    std::vector<long long> stack;
-    for (const std::string& tok : tokens) {
-        if (tok.size() == 1 && (tok[0] == '+' || tok[0] == '-' || tok[0] == '*' || tok[0] == '/')) {
-            long long rhs = stack.back(); stack.pop_back();
-            long long lhs = stack.back(); stack.pop_back();
-            if (tok[0] == '+') stack.push_back(lhs + rhs);
-            else if (tok[0] == '-') stack.push_back(lhs - rhs);
-            else if (tok[0] == '*') stack.push_back(lhs * rhs);
-            else stack.push_back(rhs != 0 ? lhs / rhs : 0);
-        } else {
-            stack.push_back(std::stoll(tok));
-        }
-    }
-    long long result = stack.empty() ? 0 : stack.back();
-    (void)result;
-}
-
 void compute_luhn_checksum() {
     std::string number = "79927398713";
     int sum = 0;
@@ -225,20 +206,6 @@ void compute_luhn_checksum() {
     bool valid = sum % 10 == 0;
     int result = valid ? sum : -sum;
     (void)result;
-}
-
-void decompose_prime_factors() {
-    int value = 7560;
-    std::vector<int> factors;
-    for (int p = 2; p * p <= value; ++p) {
-        while (value % p == 0) {
-            factors.push_back(p);
-            value /= p;
-        }
-    }
-    if (value > 1) factors.push_back(value);
-    std::size_t count = factors.size();
-    (void)count;
 }
 
 void scale_points_from_origin() {

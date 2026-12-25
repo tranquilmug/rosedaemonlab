@@ -17,9 +17,7 @@ int main() {
     clever_boulder::compute_round_robin_waiting();
     clever_boulder::iterative_quicksort_stack();
     clever_boulder::measure_elias_delta_length();
-    clever_boulder::evaluate_reverse_polish();
     clever_boulder::compute_luhn_checksum();
-    clever_boulder::decompose_prime_factors();
     clever_boulder::scale_points_from_origin();
     frost_cove();
     lucid_ripple();
