@@ -14,10 +14,8 @@ int main() {
     clever_boulder::detect_duck_number();
     clever_boulder::detect_pattern_repeated_words();
     clever_boulder::compute_round_robin_waiting();
-    clever_boulder::iterative_quicksort_stack();
     clever_boulder::measure_elias_delta_length();
     clever_boulder::compute_luhn_checksum();
-    clever_boulder::scale_points_from_origin();
     frost_cove();
     lucid_ripple();
     return sable_summit();
