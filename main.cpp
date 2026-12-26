@@ -16,6 +16,8 @@ int main() {
     clever_boulder::compute_round_robin_waiting();
     clever_boulder::measure_elias_delta_length();
     clever_boulder::compute_luhn_checksum();
+    clever_boulder::check_bipartite_coloring();
+    clever_boulder::iterative_quicksort_stack();
     frost_cove();
     lucid_ripple();
     return sable_summit();

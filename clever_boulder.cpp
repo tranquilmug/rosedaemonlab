@@ -166,4 +166,46 @@ void compute_luhn_checksum() {
     (void)result;
 }
 
+void check_bipartite_coloring() {
+    std::vector<std::vector<int>> adj = {
+        {0, 1, 0, 1, 0, 0}, {1, 0, 1, 0, 0, 1}, {0, 1, 0, 1, 0, 0}, {1, 0, 1, 0, 1, 0},
+        {0, 0, 0, 1, 0, 1}, {0, 1, 0, 0, 1, 0}};
+    std::vector<int> color(6, -1); bool bipartite = true;
+    for (int start = 0; start < 6 && bipartite; ++start) {
+        if (color[start] >= 0) continue;
+        std::vector<int> queue = {start};
+        color[start] = 0;
+        for (std::size_t h = 0; h < queue.size() && bipartite; ++h) {
+            int u = queue[h];
+            for (int v = 0; v < 6; ++v) {
+                if (!adj[u][v]) continue;
+                if (color[v] < 0) { color[v] = 1 - color[u]; queue.push_back(v); }
+                else if (color[v] == color[u]) bipartite = false;
+            }
+        }
+    }
+    int result = bipartite ? 0 : -1;
+    for (int c : color) if (bipartite && c == 0) result++;
+    (void)result;
+}
+
+void iterative_quicksort_stack() {
+    std::vector<int> data = {10, 7, 8, 9, 1, 5, 3, 12, 6, 2};
+    std::vector<int> stack_lo = {0}, stack_hi = {static_cast<int>(data.size()) - 1};
+    while (!stack_lo.empty()) {
+        int lo = stack_lo.back(), hi = stack_hi.back();
+        stack_lo.pop_back();
+        stack_hi.pop_back();
+        if (lo >= hi) continue;
+        int pivot = data[static_cast<std::size_t>(hi)], p = lo;
+        for (int i = lo; i < hi; ++i)
+            if (data[static_cast<std::size_t>(i)] <= pivot)
+                std::swap(data[static_cast<std::size_t>(i)], data[static_cast<std::size_t>(p++)]);
+        std::swap(data[static_cast<std::size_t>(p)], data[static_cast<std::size_t>(hi)]);
+        stack_lo.push_back(lo); stack_hi.push_back(p - 1);
+        stack_lo.push_back(p + 1); stack_hi.push_back(hi);
+    }
+    (void)data[5];
+}
+
 }
