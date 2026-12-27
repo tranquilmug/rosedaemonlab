@@ -14,7 +14,6 @@ namespace clever_boulder {
     void compute_round_robin_waiting();
     void measure_elias_delta_length();
     void compute_luhn_checksum();
-    void check_bipartite_coloring();
     void iterative_quicksort_stack();
 
 }

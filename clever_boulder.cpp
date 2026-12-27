@@ -166,29 +166,6 @@ void compute_luhn_checksum() {
     (void)result;
 }
 
-void check_bipartite_coloring() {
-    std::vector<std::vector<int>> adj = {
-        {0, 1, 0, 1, 0, 0}, {1, 0, 1, 0, 0, 1}, {0, 1, 0, 1, 0, 0}, {1, 0, 1, 0, 1, 0},
-        {0, 0, 0, 1, 0, 1}, {0, 1, 0, 0, 1, 0}};
-    std::vector<int> color(6, -1); bool bipartite = true;
-    for (int start = 0; start < 6 && bipartite; ++start) {
-        if (color[start] >= 0) continue;
-        std::vector<int> queue = {start};
-        color[start] = 0;
-        for (std::size_t h = 0; h < queue.size() && bipartite; ++h) {
-            int u = queue[h];
-            for (int v = 0; v < 6; ++v) {
-                if (!adj[u][v]) continue;
-                if (color[v] < 0) { color[v] = 1 - color[u]; queue.push_back(v); }
-                else if (color[v] == color[u]) bipartite = false;
-            }
-        }
-    }
-    int result = bipartite ? 0 : -1;
-    for (int c : color) if (bipartite && c == 0) result++;
-    (void)result;
-}
-
 void iterative_quicksort_stack() {
     std::vector<int> data = {10, 7, 8, 9, 1, 5, 3, 12, 6, 2};
     std::vector<int> stack_lo = {0}, stack_hi = {static_cast<int>(data.size()) - 1};
