@@ -17,5 +17,7 @@ namespace clever_boulder {
     void iterative_quicksort_stack();
     void check_bipartite_coloring();
     void evaluate_reverse_polish();
+    void decompose_prime_factors();
+    void scale_points_from_origin();
 
 }
