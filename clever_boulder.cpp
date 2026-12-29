@@ -208,25 +208,6 @@ void check_bipartite_coloring() {
     (void)result;
 }
 
-void evaluate_reverse_polish() {
-    std::vector<std::string> tokens = {"3", "4", "+", "2", "*", "7", "/", "5", "-"};
-    std::vector<long long> stack;
-    for (const std::string& tok : tokens) {
-        if (tok.size() == 1 && (tok[0] == '+' || tok[0] == '-' || tok[0] == '*' || tok[0] == '/')) {
-            long long rhs = stack.back(); stack.pop_back();
-            long long lhs = stack.back(); stack.pop_back();
-            if (tok[0] == '+') stack.push_back(lhs + rhs);
-            else if (tok[0] == '-') stack.push_back(lhs - rhs);
-            else if (tok[0] == '*') stack.push_back(lhs * rhs);
-            else stack.push_back(rhs != 0 ? lhs / rhs : 0);
-        } else {
-            stack.push_back(std::stoll(tok));
-        }
-    }
-    long long result = stack.empty() ? 0 : stack.back();
-    (void)result;
-}
-
 void decompose_prime_factors() {
     int value = 7560;
     std::vector<int> factors;
@@ -275,25 +256,6 @@ void evaluate_prefix_notation() {
     }
     long long result = stack.back();
     (void)result;
-}
-
-void rank_array_elements() {
-    std::vector<int> arr = {40, 10, 20, 30, 20, 50, 10};
-    std::vector<int> sorted = arr;
-    for (std::size_t i = 1; i < sorted.size(); ++i)
-        for (std::size_t j = i; j > 0 && sorted[j] < sorted[j - 1]; --j) std::swap(sorted[j], sorted[j - 1]);
-    std::vector<int> ranks;
-    for (int value : arr) {
-        int rank = 1;
-        for (std::size_t i = 0; i < sorted.size(); ++i) {
-            if (sorted[i] == value) break;
-            if (i == 0 || sorted[i] != sorted[i - 1]) ++rank;
-        }
-        ranks.push_back(rank);
-    }
-    int rank_total = 0;
-    for (int r : ranks) rank_total += r;
-    (void)rank_total;
 }
 
 }
