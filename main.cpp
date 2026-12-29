@@ -21,6 +21,8 @@ int main() {
     clever_boulder::evaluate_reverse_polish();
     clever_boulder::decompose_prime_factors();
     clever_boulder::scale_points_from_origin();
+    clever_boulder::evaluate_prefix_notation();
+    clever_boulder::rank_array_elements();
     frost_cove();
     lucid_ripple();
     return sable_summit();
