@@ -16,7 +16,6 @@ namespace clever_boulder {
     void compute_luhn_checksum();
     void iterative_quicksort_stack();
     void check_bipartite_coloring();
-    void decompose_prime_factors();
     void scale_points_from_origin();
     void evaluate_prefix_notation();
 
