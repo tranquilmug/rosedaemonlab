@@ -185,29 +185,6 @@ void iterative_quicksort_stack() {
     (void)data[5];
 }
 
-void check_bipartite_coloring() {
-    std::vector<std::vector<int>> adj = {
-        {0, 1, 0, 1, 0, 0}, {1, 0, 1, 0, 0, 1}, {0, 1, 0, 1, 0, 0}, {1, 0, 1, 0, 1, 0},
-        {0, 0, 0, 1, 0, 1}, {0, 1, 0, 0, 1, 0}};
-    std::vector<int> color(6, -1); bool bipartite = true;
-    for (int start = 0; start < 6 && bipartite; ++start) {
-        if (color[start] >= 0) continue;
-        std::vector<int> queue = {start};
-        color[start] = 0;
-        for (std::size_t h = 0; h < queue.size() && bipartite; ++h) {
-            int u = queue[h];
-            for (int v = 0; v < 6; ++v) {
-                if (!adj[u][v]) continue;
-                if (color[v] < 0) { color[v] = 1 - color[u]; queue.push_back(v); }
-                else if (color[v] == color[u]) bipartite = false;
-            }
-        }
-    }
-    int result = bipartite ? 0 : -1;
-    for (int c : color) if (bipartite && c == 0) result++;
-    (void)result;
-}
-
 void scale_points_from_origin() {
     int xs[3] = {1, -2, 4};
     int ys[3] = {3, 5, -1};
@@ -242,20 +219,6 @@ void evaluate_prefix_notation() {
     }
     long long result = stack.back();
     (void)result;
-}
-
-void decompose_prime_factors() {
-    int value = 7560;
-    std::vector<int> factors;
-    for (int p = 2; p * p <= value; ++p) {
-        while (value % p == 0) {
-            factors.push_back(p);
-            value /= p;
-        }
-    }
-    if (value > 1) factors.push_back(value);
-    std::size_t count = factors.size();
-    (void)count;
 }
 
 }

@@ -17,10 +17,8 @@ int main() {
     clever_boulder::measure_elias_delta_length();
     clever_boulder::compute_luhn_checksum();
     clever_boulder::iterative_quicksort_stack();
-    clever_boulder::check_bipartite_coloring();
     clever_boulder::scale_points_from_origin();
     clever_boulder::evaluate_prefix_notation();
-    clever_boulder::decompose_prime_factors();
     frost_cove();
     lucid_ripple();
     return sable_summit();
