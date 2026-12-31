@@ -20,7 +20,6 @@ int main() {
     clever_boulder::check_bipartite_coloring();
     clever_boulder::scale_points_from_origin();
     clever_boulder::evaluate_prefix_notation();
-    clever_boulder::evaluate_reverse_polish();
     clever_boulder::decompose_prime_factors();
     frost_cove();
     lucid_ripple();

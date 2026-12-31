@@ -18,7 +18,6 @@ namespace clever_boulder {
     void check_bipartite_coloring();
     void scale_points_from_origin();
     void evaluate_prefix_notation();
-    void evaluate_reverse_polish();
     void decompose_prime_factors();
 
 }
