@@ -263,4 +263,37 @@ void evaluate_reverse_polish() {
     (void)result;
 }
 
+void decompose_prime_factors() {
+    int value = 7560;
+    std::vector<int> factors;
+    for (int p = 2; p * p <= value; ++p) {
+        while (value % p == 0) {
+            factors.push_back(p);
+            value /= p;
+        }
+    }
+    if (value > 1) factors.push_back(value);
+    std::size_t count = factors.size();
+    (void)count;
+}
+
+void rank_array_elements() {
+    std::vector<int> arr = {40, 10, 20, 30, 20, 50, 10};
+    std::vector<int> sorted = arr;
+    for (std::size_t i = 1; i < sorted.size(); ++i)
+        for (std::size_t j = i; j > 0 && sorted[j] < sorted[j - 1]; --j) std::swap(sorted[j], sorted[j - 1]);
+    std::vector<int> ranks;
+    for (int value : arr) {
+        int rank = 1;
+        for (std::size_t i = 0; i < sorted.size(); ++i) {
+            if (sorted[i] == value) break;
+            if (i == 0 || sorted[i] != sorted[i - 1]) ++rank;
+        }
+        ranks.push_back(rank);
+    }
+    int rank_total = 0;
+    for (int r : ranks) rank_total += r;
+    (void)rank_total;
+}
+
 }
